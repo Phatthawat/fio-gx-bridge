@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>User Guide</title>
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink:#1d2330; --muted:#5b6474; --line:#e3e7ee; --accent:#2f6fd6; --accent2:#f0a33a;
+        --soft:#f4f7fc; --dark:#14171d; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", "Leelawadee UI", sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.55; }
+.th { font-family: "Leelawadee UI", "Segoe UI", sans-serif; }
+.page { width: 210mm; height: 297mm; padding: 18mm 18mm 16mm; position: relative; page-break-after: always; overflow: hidden; }
+.page:last-child { page-break-after: auto; }
+.foot { position: absolute; bottom: 9mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between;
+        font-size: 8pt; color: #9aa3b2; border-top: 1px solid var(--line); padding-top: 3mm; }
+
+/* cover */
+.cover { background: radial-gradient(120% 80% at 80% 0%, #24324d 0%, #14171d 60%); color: #e8ecf3; padding: 26mm 20mm; }
+.cover .tag { display:inline-block; font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; color: #8ab4f8;
+              border: 1px solid #3b4a66; border-radius: 20px; padding: 1.5mm 4mm; }
+.cover h1 { font-size: 34pt; line-height: 1.12; margin: 9mm 0 4mm; font-weight: 700; letter-spacing: -.01em; }
+.cover h1 span { color: #8ab4f8; }
+.cover .sub { font-size: 13pt; color: #aeb8c8; }
+.cover .sub.th { font-size: 12pt; margin-top: 1.5mm; }
+.cover svg { margin: 20mm 0 14mm; width: 100%; }
+.cover .meta { position: absolute; left: 20mm; right: 20mm; bottom: 22mm; display: flex; justify-content: space-between;
+               align-items: flex-end; border-top: 1px solid #2c3546; padding-top: 6mm; font-size: 9.5pt; color: #aeb8c8; }
+.cover .meta b { color: #e8ecf3; font-size: 12pt; display: block; margin-bottom: 1mm; }
+
+.feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.feat div { background: rgba(255,255,255,.04); border: 1px solid #2f3a4f; border-radius: 10px; padding: 5mm;
+            font-size: 9pt; color: #aeb8c8; }
+.feat b { display: block; color: #8ab4f8; font-size: 10.5pt; margin-bottom: 1.5mm; }
+.feat .th { display: block; margin-top: 1.5mm; color: #7f8a9c; font-size: 8.6pt; }
+/* headings */
+.sec { margin-bottom: 7mm; }
+.h { display: flex; align-items: baseline; gap: 4mm; border-bottom: 2px solid var(--ink); padding-bottom: 2mm; margin-bottom: 4mm; }
+.h .n { font-size: 22pt; font-weight: 700; color: var(--accent); line-height: 1; }
+.h h2 { font-size: 15pt; font-weight: 700; }
+.h .th { font-size: 11pt; color: var(--muted); margin-left: auto; }
+h3 { font-size: 10.5pt; margin: 3mm 0 1.5mm; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+.cols > div.th { color: #2c3443; border-left: 3px solid var(--line); padding-left: 5mm; }
+.lang { font-size: 7.5pt; font-weight: 700; letter-spacing: .14em; color: #9aa3b2; margin-bottom: 1mm; }
+ul { padding-left: 4.5mm; } li { margin: .6mm 0; }
+code { font-family: Consolas, monospace; font-size: 8.8pt; background: var(--soft); border: 1px solid var(--line);
+       border-radius: 3px; padding: 0 1.2mm; }
+.cmd { font-family: Consolas, monospace; font-size: 9pt; background: var(--dark); color: #d6e2f5; border-radius: 6px;
+       padding: 3.5mm 5mm; margin: 2mm 0 1mm; white-space: pre; }
+.cmd .c { color: #6f7b8f; }
+
+/* steps */
+.step { display: grid; grid-template-columns: 11mm 1fr; gap: 4mm; padding: 4.5mm 5mm; border: 1px solid var(--line);
+        border-radius: 8px; margin-bottom: 4mm; background: #fff; }
+.step .b { width: 11mm; height: 11mm; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700;
+           font-size: 13pt; display: flex; align-items: center; justify-content: center; }
+.step h3 { margin: 0 0 1mm; font-size: 11pt; } .step h3 .th { font-weight: 600; color: var(--muted); font-size: 10pt; margin-left: 2mm; }
+.step .cols { gap: 6mm; font-size: 9.3pt; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: .5mm 4mm; font-size: 9pt; margin-top: 1.5mm;
+      background: var(--soft); border-radius: 5px; padding: 2.5mm 4mm; }
+.kv b { color: var(--muted); font-weight: 600; }
+.note { background: #fff6e8; border: 1px solid #f3d7a8; border-left: 4px solid var(--accent2); border-radius: 6px;
+        padding: 3mm 4.5mm; font-size: 9pt; margin-top: 2mm; }
+
+/* screenshot */
+.shot { position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 18px rgba(20,23,29,.25); margin: 2mm 0 6mm; }
+.shot img { width: 100%; display: block; }
+.co { position: absolute; width: 7mm; height: 7mm; margin: -3.5mm 0 0 -3.5mm; border-radius: 50%; background: var(--accent2);
+      color: #14171d; font-weight: 800; font-size: 10pt; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 2px #14171d, 0 0 0 3.5px var(--accent2); }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 7mm; font-size: 9pt; }
+.legend div { display: grid; grid-template-columns: 7mm 1fr; gap: 2.5mm; align-items: start; }
+.legend i { font-style: normal; width: 6mm; height: 6mm; border-radius: 50%; background: var(--accent2); font-weight: 800;
+            display: flex; align-items: center; justify-content: center; font-size: 9pt; margin-top: .5mm; }
+.legend .th { display: block; color: var(--muted); font-size: 8.8pt; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 1mm 0 3mm; }
+th { background: var(--ink); color: #fff; text-align: left; font-weight: 600; padding: 2mm 3mm; }
+th:first-child { border-radius: 5px 0 0 0; } th:last-child { border-radius: 0 5px 0 0; }
+td { padding: 2mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #fafbfd; }
+td .th { display: block; color: var(--muted); font-size: 8.6pt; }
+.pill { display: inline-block; font-size: 8pt; font-weight: 700; border-radius: 10px; padding: 0 2.5mm; }
+.in { background: #fdeccf; color: #8a5300; } .out { background: #dcebff; color: #1b4fa0; }
+.trial { display: flex; gap: 7mm; align-items: flex-start; background: var(--soft); border: 1px solid var(--line);
+         border-radius: 10px; padding: 5mm; }
+.trial .big { min-width: 30mm; height: 30mm; border-radius: 50%; background: var(--accent); color: #fff; font-size: 26pt;
+              font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.trial .big small { font-size: 9pt; font-weight: 600; margin-top: 1mm; }
+ol.num { padding-left: 5mm; margin-bottom: 2mm; } ol.num li { margin: 1mm 0; }
+.sw { display: inline-block; width: 3.2mm; height: 3.2mm; border-radius: 50%; margin-right: 2mm; vertical-align: -.4mm; }
+</style></head><body>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <div class="tag">Open Source · User Guide · คู่มือการใช้งาน</div>
+  <h1>Factory I/O <span>⇄</span><br>GX Simulator3 Bridge</h1>
+  <div class="sub">Connect Factory I/O to a simulated MELSEC PLC over Modbus TCP and SLMP.</div>
+  <div class="sub th">เชื่อมต่อ Factory I/O กับ PLC จำลองของ Mitsubishi ผ่าน Modbus TCP และ SLMP</div>
+
+  <svg viewBox="0 0 680 190" font-family="Segoe UI, sans-serif">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8ab4f8"/></marker>
+    </defs>
+    <g>
+      <rect x="0" y="45" width="170" height="100" rx="12" fill="#1e2532" stroke="#3b4a66"/>
+      <text x="85" y="88" text-anchor="middle" fill="#e8ecf3" font-size="17" font-weight="700">Factory I/O</text>
+      <text x="85" y="112" text-anchor="middle" fill="#9aa6ba" font-size="12">Modbus TCP Client</text>
+    </g>
+    <g>
+      <rect x="255" y="30" width="170" height="130" rx="12" fill="#22365a" stroke="#8ab4f8" stroke-width="1.5"/>
+      <text x="340" y="80" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="700">Bridge</text>
+      <text x="340" y="104" text-anchor="middle" fill="#b9cdf0" font-size="12">Modbus Server</text>
+      <text x="340" y="122" text-anchor="middle" fill="#b9cdf0" font-size="12">+ SLMP Client</text>
+    </g>
+    <g>
+      <rect x="510" y="45" width="170" height="100" rx="12" fill="#1e2532" stroke="#3b4a66"/>
+      <text x="595" y="88" text-anchor="middle" fill="#e8ecf3" font-size="17" font-weight="700">GX Simulator3</text>
+      <text x="595" y="112" text-anchor="middle" fill="#9aa6ba" font-size="12">SLMP 3E · :5511</text>
+    </g>
+    <line x1="176" y1="80" x2="249" y2="80" stroke="#8ab4f8" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="249" y1="110" x2="176" y2="110" stroke="#8ab4f8" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="431" y1="80" x2="504" y2="80" stroke="#8ab4f8" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="504" y1="110" x2="431" y2="110" stroke="#8ab4f8" stroke-width="2" marker-end="url(#a)"/>
+    <text x="212" y="70" text-anchor="middle" fill="#f0b35b" font-size="11">sensors</text>
+    <text x="212" y="130" text-anchor="middle" fill="#6fc3df" font-size="11">actuators</text>
+    <text x="467" y="70" text-anchor="middle" fill="#f0b35b" font-size="11">X · D</text>
+    <text x="467" y="130" text-anchor="middle" fill="#6fc3df" font-size="11">Y · D</text>
+    <text x="212" y="178" text-anchor="middle" fill="#6f7b8f" font-size="11">TCP 502</text>
+    <text x="467" y="178" text-anchor="middle" fill="#6f7b8f" font-size="11">TCP 5511</text>
+  </svg>
+
+  <div class="feat">
+    <div><b>CSV Tag Import</b>Load tags straight from a Factory I/O export<span class="th">นำเข้า tag จากไฟล์ CSV ของ Factory I/O</span></div>
+    <div><b>Auto Device Assign</b>Assigns X / Y / D automatically. FX5 and iQ-R supported.<span class="th">กำหนด X / Y / D ให้อัตโนมัติ รองรับ FX5 และ iQ-R</span></div>
+    <div><b>Live Monitoring</b>Live values, connection status, and an event log<span class="th">ดูค่าแบบเรียลไทม์ สถานะการเชื่อมต่อ และ log เหตุการณ์</span></div>
+  </div>
+
+  <div class="meta">
+    <div><b>Created by Palmmie</b>YouTube: Palmmie Automation &nbsp;·&nbsp; GitHub: Phatthawat</div>
+    <div style="text-align:right">Version 1.2.0 · Open Source (MIT)<br>November 2026</div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2: overview + license ============ -->
+<section class="page">
+  <div class="sec">
+    <div class="h"><span class="n">01</span><h2>Overview</h2><span class="th">ภาพรวม</span></div>
+    <div class="cols">
+      <div><div class="lang">ENGLISH</div>
+        Factory I/O's <b>Modbus TCP/IP Client</b> driver needs a Modbus server to connect to, but GX Simulator3 only
+        speaks <b>SLMP</b>. This bridge sits in the middle: it acts as the Modbus server for Factory I/O and relays
+        every value to the simulated PLC.
+        <ul style="margin-top:2mm">
+          <li><b>Sensors</b> (Factory I/O → PLC): written to X / D devices when they change.</li>
+          <li><b>Actuators</b> (PLC → Factory I/O): Y / D devices read every scan.</li>
+          <li>Imports tag lists exported from Factory I/O as CSV.</li>
+        </ul>
+      </div>
+      <div class="th"><div class="lang">ภาษาไทย</div>
+        ไดรเวอร์ <b>Modbus TCP/IP Client</b> ของ Factory I/O ต้องต่อเข้ากับ Modbus Server แต่ GX Simulator3 ใช้ได้เฉพาะ
+        <b>SLMP</b> โปรแกรมนี้จึงทำหน้าที่เป็นตัวกลาง โดยเป็น Modbus Server ให้ Factory I/O แล้วส่งต่อค่าทั้งหมดไปยัง PLC จำลอง
+        <ul style="margin-top:2mm">
+          <li><b>Sensor</b> (Factory I/O → PLC): เขียนลง X / D เมื่อค่าเปลี่ยน</li>
+          <li><b>Actuator</b> (PLC → Factory I/O): อ่านค่า Y / D ทุกรอบ scan</li>
+          <li>นำเข้ารายการ tag ที่ export จาก Factory I/O เป็นไฟล์ CSV ได้</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="h"><span class="n">02</span><h2>Free &amp; Open Source</h2><span class="th">ฟรีและเปิดซอร์สโค้ด</span></div>
+    <div class="cols">
+      <div>FIO GX Bridge is <b>free and open source</b> under the <b>MIT License</b>.
+        <ul style="margin-top:1.5mm">
+          <li>No time limit, no registration, every feature unlocked.</li>
+          <li>Use it for teaching, training, and commercial projects.</li>
+          <li>Source code, issues, and pull requests: <b>GitHub: Phatthawat</b>.</li>
+        </ul></div>
+      <div class="th">FIO GX Bridge เป็นซอฟต์แวร์<b>ฟรีและโอเพนซอร์ส</b> ภายใต้ <b>MIT License</b>
+        <ul style="margin-top:1.5mm">
+          <li>ไม่จำกัดเวลา ไม่ต้องลงทะเบียน ใช้ได้ครบทุกฟีเจอร์</li>
+          <li>นำไปใช้สอน ฝึกอบรม หรือใช้ในงานเชิงพาณิชย์ได้</li>
+          <li>ซอร์สโค้ด แจ้งปัญหา และส่ง pull request ได้ที่ <b>GitHub: Phatthawat</b></li>
+        </ul></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="h"><span class="n">03</span><h2>Requirements</h2><span class="th">สิ่งที่ต้องมี</span></div>
+    <table>
+      <tr><th style="width:32%">Item</th><th>Details · รายละเอียด</th></tr>
+      <tr><td><b>Windows 10 / 11</b></td><td>64-bit. No Python or admin rights needed.
+        <span class="th">64-bit ไม่ต้องติดตั้ง Python และไม่ต้องใช้สิทธิ์ admin</span></td></tr>
+      <tr><td><b>Factory I/O</b></td><td>Modbus &amp; OPC Edition or Ultimate Edition
+        <span class="th">ต้องเป็นรุ่น Modbus &amp; OPC Edition หรือ Ultimate Edition</span></td></tr>
+      <tr><td><b>GX Works3 + GX Simulator3</b></td><td>FX5 or iQ-R / iQ-L CPU project
+        <span class="th">โปรเจกต์ CPU รุ่น FX5 หรือ iQ-R / iQ-L</span></td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>FIO GX Bridge 1.2.0 — User Guide</span><span>2</span></div>
+</section>
+
+<!-- ============ PAGE 3: install + quick start 1-2 ============ -->
+<section class="page">
+  <div class="sec">
+    <div class="h"><span class="n">04</span><h2>Installation</h2><span class="th">การติดตั้ง</span></div>
+    <div class="cols">
+      <div><ol class="num">
+        <li>Run <code>FIOGXBridge_Setup_1.2.0.exe</code>.</li>
+        <li>If Windows SmartScreen appears, click <b>More info → Run anyway</b>.</li>
+        <li>Follow the wizard. Tick <i>Create a desktop shortcut</i> if you want one.</li>
+        <li>Open <b>FIO GX Bridge</b> from the Start Menu. The User Guide and a sample CSV are installed too.</li>
+      </ol>
+      <div style="font-size:9pt;color:var(--muted)">Uninstall: Start Menu → FIO GX Bridge → Uninstall</div></div>
+      <div class="th"><ol class="num">
+        <li>ดับเบิลคลิก <code>FIOGXBridge_Setup_1.2.0.exe</code></li>
+        <li>ถ้ามีหน้าต่าง Windows SmartScreen ให้กด <b>More info → Run anyway</b></li>
+        <li>ทำตามขั้นตอนในตัวติดตั้ง ถ้าต้องการไอคอนบน Desktop ให้ติ๊ก <i>Create a desktop shortcut</i></li>
+        <li>เปิด <b>FIO GX Bridge</b> จาก Start Menu ในเครื่องจะมีคู่มือและไฟล์ CSV ตัวอย่างติดตั้งมาด้วย</li>
+      </ol>
+      <div style="font-size:9pt;color:var(--muted)">ถอนการติดตั้ง: Start Menu → FIO GX Bridge → Uninstall</div></div>
+    </div>
+  </div>
+
+  <div class="h"><span class="n">05</span><h2>Quick Start</h2><span class="th">เริ่มใช้งานแบบรวดเร็ว</span></div>
+  <div class="step"><div class="b">1</div><div>
+    <h3>Prepare GX Works3<span class="th">เตรียม GX Works3</span></h3>
+    <div class="cols">
+      <div>Allow SLMP writes while the PLC is in RUN, then start the simulator.</div>
+      <div class="th">อนุญาตให้ SLMP เขียนค่าได้ขณะ PLC อยู่ในโหมด RUN แล้วเปิด Simulator</div>
+    </div>
+    <div class="kv"><b>Path</b><span>Parameter → CPU → Module Parameter → Ethernet Port → Application Settings</span>
+      <b>Online Change</b><span><b style="color:var(--accent)">Enable All (SLMP)</b></span>
+      <b>Then</b><span>Write parameters / Simulation Start</span></div>
+  </div></div>
+  <div class="step"><div class="b">2</div><div>
+    <h3>Configure the Factory I/O driver<span class="th">ตั้งค่าไดรเวอร์ใน Factory I/O</span></h3>
+    <div class="cols">
+      <div>File → Drivers → <b>Modbus TCP/IP Client</b>, then Configuration.</div>
+      <div class="th">เมนู File → Drivers → เลือก <b>Modbus TCP/IP Client</b> แล้วกด Configuration</div>
+    </div>
+    <div class="kv"><b>Host / Port</b><span><code>127.0.0.1</code> / <code>502</code></span>
+      <b>Read Digital</b><span><b>Inputs</b> &nbsp;(offset 0)</span>
+      <b>Register Inputs</b><span>offset 0, count ≥ 1 &nbsp;— needed for Int / Float sensors</span></div>
+  </div></div>
+  <div class="foot"><span>FIO GX Bridge 1.2.0 — User Guide</span><span>3</span></div>
+</section>
+
+<!-- ============ PAGE 4: quick start 3-5 + colours ============ -->
+<section class="page">
+  <div class="step"><div class="b">3</div><div>
+    <h3>Import tags<span class="th">นำเข้า tag</span></h3>
+    <div class="cols">
+      <div>In Factory I/O, export tags to CSV. In the bridge, click <b>Import Tags</b> on the toolbar. Devices are
+        assigned automatically: actuators → <code>Y</code>, sensors → <code>X</code>, registers → <code>D</code>.</div>
+      <div class="th">Export tag จาก Factory I/O เป็น CSV จากนั้นในโปรแกรมกด <b>Import Tags</b> บน toolbar ระบบจะกำหนด device ให้อัตโนมัติ:
+        actuator → <code>Y</code>, sensor → <code>X</code>, register → <code>D</code></div>
+    </div>
+  </div></div>
+  <div class="step"><div class="b">4</div><div>
+    <h3>Check Settings<span class="th">ตรวจสอบหน้า Settings</span></h3>
+    <div class="cols">
+      <div>Open the <b>Settings</b> tab (gear icon on the left). Choose the correct <b>CPU</b>, because FX5 numbers X/Y in
+        octal and iQ-R in hex. To change a device, double-click a <b>PLC Device</b> cell. Invalid devices turn red.</div>
+      <div class="th">เปิดแท็บ <b>Settings</b> (ไอคอนเฟืองด้านซ้าย) แล้วเลือก <b>CPU</b> ให้ถูกรุ่น เพราะ FX5 นับ X/Y เป็นเลขฐาน 8
+        ส่วน iQ-R เป็นฐาน 16 ถ้าจะแก้ device ให้ดับเบิลคลิกที่ช่อง <b>PLC Device</b> ถ้า device ไม่ถูกต้องช่องจะเป็นสีแดง</div>
+    </div>
+  </div></div>
+  <div class="step"><div class="b">5</div><div>
+    <h3>START &amp; verify<span class="th">เริ่มทำงานและตรวจสอบ</span></h3>
+    <div class="cols">
+      <div>Click the big green <b>▶ START</b>, then connect the driver in Factory I/O. Both connection LEDs turn green,
+        the status bar turns <b style="color:#16825d">green</b>, and the LIVE column shows real values.</div>
+      <div class="th">กดปุ่มสีเขียว <b>▶ START</b> แล้วกด Connect ไดรเวอร์ใน Factory I/O ไฟ LED ทั้งสองดวงจะเป็นสีเขียว
+        แถบสถานะด้านล่างจะเป็น<b style="color:#16825d">สีเขียว</b> และคอลัมน์ LIVE จะแสดงค่าจริง</div>
+    </div>
+  </div></div>
+  <div class="note"><b>Tip · เคล็ดลับ:</b> Start the bridge before you connect Factory I/O. Click <b>■ STOP</b> before you change settings.
+    <span class="th"> — ให้กด START ก่อน Connect ใน Factory I/O และกด STOP ก่อนแก้ไขการตั้งค่า</span></div>
+
+  <div class="sec" style="margin-top:8mm">
+    <div class="h"><span class="n">06</span><h2>Status Colours</h2><span class="th">ความหมายของสี</span></div>
+    <table>
+      <tr><th style="width:22%">Colour</th><th>Connection LED · ไฟสถานะ</th><th>Status bar · แถบสถานะ</th></tr>
+      <tr><td><span class="sw" style="background:#3fdc7c"></span><b>Green</b></td><td>Connected<span class="th">เชื่อมต่อแล้ว</span></td>
+        <td><span class="sw" style="background:#16825d"></span>RUNNING, all OK<span class="th">ทำงานปกติ</span></td></tr>
+      <tr><td><span class="sw" style="background:#f0b35b"></span><b>Orange</b></td><td>Waiting for client / write refused<span class="th">รอ client หรือ PLC ไม่ยอมให้เขียน</span></td>
+        <td>—</td></tr>
+      <tr><td><span class="sw" style="background:#e5534b"></span><b>Red</b></td><td>Disconnected<span class="th">ขาดการเชื่อมต่อ</span></td>
+        <td><span class="sw" style="background:#c42b1c"></span>RUNNING · FAULT<span class="th">ทำงานแต่มีปัญหา</span></td></tr>
+      <tr><td><span class="sw" style="background:#3a3f45"></span><b>Grey / Blue</b></td><td>Stopped<span class="th">หยุดทำงาน</span></td>
+        <td><span class="sw" style="background:#007acc"></span>STOPPED<span class="th">หยุดทำงาน</span></td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>FIO GX Bridge 1.2.0 — User Guide</span><span>4</span></div>
+</section>
+
+<!-- ============ PAGE 5: interface ============ -->
+<section class="page">
+  <div class="h"><span class="n">07</span><h2>Interface</h2><span class="th">ส่วนประกอบหน้าจอ</span></div>
+  <div class="shot">
+    <img src="../screenshots/ui_running.png">
+    <div class="co" style="left:58%;top:2.6%">1</div>
+    <div class="co" style="left:1.9%;top:32%">2</div>
+    <div class="co" style="left:22.5%;top:12.5%">3</div>
+    <div class="co" style="left:22.5%;top:31.4%">4</div>
+    <div class="co" style="left:22.5%;top:46%">5</div>
+    <div class="co" style="left:35.5%;top:44%">6</div>
+    <div class="co" style="left:62%;top:50%">7</div>
+    <div class="co" style="left:62%;top:78.6%">8</div>
+    <div class="co" style="left:30%;top:98.4%">9</div>
+  </div>
+  <div class="legend">
+    <div><i>1</i><span><b>Toolbar</b>: Open / Save project, Import Tags, Auto Assign, About
+      <span class="th">เปิด/บันทึกโปรเจกต์ นำเข้า tag กำหนด device อัตโนมัติ และ About</span></span></div>
+    <div><i>2</i><span><b>Activity bar</b>: Tags tab, Settings tab, show/hide Log
+      <span class="th">ไปแท็บ Tags, ไปแท็บ Settings, เปิด/ปิดหน้าต่าง Log</span></span></div>
+    <div><i>3</i><span><b>Connection</b>: big LEDs for Factory I/O and GX Simulator3
+      <span class="th">ไฟ LED ขนาดใหญ่แสดงสถานะ Factory I/O และ GX Simulator3</span></span></div>
+    <div><i>4</i><span><b>START / STOP</b>: green = start, red = stop
+      <span class="th">ปุ่มเริ่ม/หยุด สีเขียว = เริ่ม, สีแดง = หยุด</span></span></div>
+    <div><i>5</i><span><b>Runtime</b>: scan time, cycle time, CPU
+      <span class="th">รอบ scan เวลาต่อรอบ รุ่น CPU และเวลาทดลองที่เหลือ</span></span></div>
+    <div><i>6</i><span><b>LIVE</b>: LED glows green when ON. Int values show as numbers.
+      <span class="th">ไฟ LED เรืองแสงสีเขียวเมื่อ ON ค่า Int แสดงเป็นตัวเลข</span></span></div>
+    <div><i>7</i><span><b>Tag table</b>: tick EN to enable a tag. Double-click PLC Device to edit.
+      <span class="th">ติ๊ก EN เพื่อเปิดใช้ tag ดับเบิลคลิก PLC Device เพื่อแก้ไข</span></span></div>
+    <div><i>8</i><span><b>Log panel</b>: collapsible, with a Problems counter. Right-click → Clear Log
+      <span class="th">พับเก็บได้ มีตัวนับ Problems คลิกขวา → Clear Log เพื่อล้าง</span></span></div>
+    <div><i>9</i><span><b>Status bar</b>: overall state colour, FIO / PLC check
+      <span class="th">สีบอกสถานะรวม ✓/✗ ของ FIO และ PLC และเวลาทดลอง</span></span></div>
+  </div>
+  <div class="foot"><span>FIO GX Bridge 1.2.0 — User Guide</span><span>5</span></div>
+</section>
+
+<!-- ============ PAGE 6: reference ============ -->
+<section class="page">
+  <div class="sec">
+    <div class="h"><span class="n">08</span><h2>Tag Mapping</h2><span class="th">การจับคู่ Tag</span></div>
+    <table>
+      <tr><th>Factory I/O Address</th><th>Modbus area</th><th>Direction</th><th>Default PLC device</th></tr>
+      <tr><td><code>Input N</code></td><td>Discrete Input</td><td><span class="pill out">PLC → FIO</span></td><td><code>Y</code> N</td></tr>
+      <tr><td><code>Coil N</code></td><td>Coil</td><td><span class="pill in">FIO → PLC</span></td><td><code>X</code> N</td></tr>
+      <tr><td><code>Holding Reg N</code></td><td>Holding Register</td><td><span class="pill in">FIO → PLC</span></td><td><code>D</code> 100 + N</td></tr>
+      <tr><td><code>Input Reg N</code></td><td>Input Register</td><td><span class="pill out">PLC → FIO</span></td><td><code>D</code> 200 + N</td></tr>
+    </table>
+    <div class="cols" style="font-size:9.2pt">
+      <div>Supported devices: X, Y, M, L, F, B, SM (bit) and D, W, R, ZR, SD (word). Int and Float values travel as one 16-bit word, so use the Factory I/O <b>Scale</b> setting to keep decimals.</div>
+      <div class="th">device ที่รองรับ: X, Y, M, L, F, B, SM (bit) และ D, W, R, ZR, SD (word) ค่า Int และ Float ส่งเป็น 16-bit ช่องเดียว ถ้าต้องการทศนิยมให้ตั้ง <b>Scale</b> ใน Factory I/O</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="h"><span class="n">09</span><h2>Troubleshooting</h2><span class="th">การแก้ไขปัญหา</span></div>
+    <table>
+      <tr><th style="width:34%">Symptom · อาการ</th><th>Solution · วิธีแก้</th></tr>
+      <tr><td><b>PLC: "write refused"</b><br><code>SLMP end code 0x0055</code></td>
+        <td>Set Online Change to <b>Enable All (SLMP)</b> in GX Works3 (step 1), then restart the simulator.
+          <span class="th">ตั้ง Online Change เป็น Enable All (SLMP) ใน GX Works3 (ขั้นตอนที่ 1) แล้วเปิด Simulator ใหม่</span></td></tr>
+      <tr><td><b>PLC: disconnected</b></td>
+        <td>Make sure GX Simulator3 is running on 127.0.0.1:5511. The bridge reconnects on its own.
+          <span class="th">ตรวจว่า GX Simulator3 รันอยู่ที่ 127.0.0.1:5511 โปรแกรมจะเชื่อมต่อใหม่ให้เอง</span></td></tr>
+      <tr><td><b>Factory I/O: waiting for client</b></td>
+        <td>Check the driver's host/port and click Connect in Factory I/O.
+          <span class="th">ตรวจ host/port ในไดรเวอร์ แล้วกด Connect ใน Factory I/O</span></td></tr>
+      <tr><td><b>"Cannot open Modbus port"</b></td>
+        <td>Another program is already using port 502. Close it or change the port on both sides.
+          <span class="th">มีโปรแกรมอื่นใช้ port 502 อยู่ ให้ปิดโปรแกรมนั้นหรือเปลี่ยน port ทั้งสองฝั่ง</span></td></tr>
+      <tr><td><b>Int sensor has no value</b></td>
+        <td>Set <b>Register Inputs</b> to a count of at least 1 in the Factory I/O driver.
+          <span class="th">ตั้งค่า Register Inputs ในไดรเวอร์ Factory I/O ให้ count อย่างน้อย 1</span></td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Created by Palmmie · YouTube: Palmmie Automation · GitHub: Phatthawat</span><span>6</span></div>
+</section>
+</body></html>

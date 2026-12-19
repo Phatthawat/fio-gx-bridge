@@ -1,0 +1,12 @@
+{
+  "config": {
+    "mb_host": "0.0.0.0",
+    "mb_port": 502,
+    "slmp_host": "127.0.0.1",
+    "slmp_port": 5511,
+    "xy_base": 16,
+    "scan_ms": 20
+  },
+  "tags": [
+  ]
+}

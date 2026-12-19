@@ -1,0 +1,7 @@
+﻿Name,Type,Data Type,Address
+Belt Conveyor (6m) 0,Output,Bool,Input 0
+Emitter 0 (Emit),Output,Bool,Input 1
+Pivot Arm Sorter 1 Turn,Output,Bool,Input 3
+Pivot Arm Sorter 3 Turn,Output,Bool,Input 5
+Pivot Arm Sorter 1 Turn,Output,Bool,Input 6
+Vision Sensor 0 (Value),Input,Int,Holding Reg 0
